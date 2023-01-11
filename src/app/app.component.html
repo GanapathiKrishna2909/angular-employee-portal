@@ -1,0 +1,37 @@
+<div class="app-container" [class.authenticated]="isAuthenticated">
+  <mat-progress-bar
+    *ngIf="isLoading"
+    mode="indeterminate"
+    class="global-loader"
+  ></mat-progress-bar>
+
+  <ng-container *ngIf="isAuthenticated; else loginLayout">
+    <app-header
+      [isSidebarCollapsed]="isSidebarCollapsed"
+      (toggleSidebar)="toggleSidebar()"
+    ></app-header>
+
+    <div class="layout-body">
+      <app-sidebar
+        [collapsed]="isSidebarCollapsed"
+      ></app-sidebar>
+
+      <main
+        class="main-content"
+        [class.sidebar-collapsed]="isSidebarCollapsed"
+        role="main"
+        id="main-content"
+      >
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+
+    <app-footer></app-footer>
+  </ng-container>
+
+  <ng-template #loginLayout>
+    <div class="login-layout">
+      <router-outlet></router-outlet>
+    </div>
+  </ng-template>
+</div>
