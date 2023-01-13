@@ -1,0 +1,68 @@
+import { Injectable } from '@angular/core';
+import {
+  CanActivate,
+  CanActivateChild,
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+  Router,
+  UrlTree,
+} from '@angular/router';
+import { Observable, map, take } from 'rxjs';
+import { AuthService } from './auth.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AuthGuard implements CanActivate, CanActivateChild {
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private snackBar: MatSnackBar
+  ) {}
+
+  canActivate(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean | UrlTree> {
+    return this.checkAccess(route, state);
+  }
+
+  canActivateChild(
+    childRoute: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean | UrlTree> {
+    return this.checkAccess(childRoute, state);
+  }
+
+  private checkAccess(
+    route: ActivatedRouteSnapshot,
+    state: RouterStateSnapshot
+  ): Observable<boolean | UrlTree> {
+    return this.authService.isAuthenticated$.pipe(
+      take(1),
+      map((isAuthenticated) => {
+        if (!isAuthenticated) {
+          return this.router.createUrlTree(['/login'], {
+            queryParams: { returnUrl: state.url },
+          });
+        }
+
+        const requiredRoles: string[] = route.data?.['roles'] ?? [];
+        if (requiredRoles.length > 0) {
+          const hasAccess = this.authService.hasAnyRole(requiredRoles);
+          if (!hasAccess) {
+            this.snackBar.open(
+              'You do not have permission to access this page.',
+              'Dismiss',
+              { duration: 4000, panelClass: 'snack-error' }
+            );
+            return this.router.createUrlTree(['/dashboard']);
+          }
+        }
+
+        return true;
+      })
+    );
+  }
+}
