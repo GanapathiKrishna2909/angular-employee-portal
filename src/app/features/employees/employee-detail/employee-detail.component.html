@@ -1,0 +1,152 @@
+<!-- Employee Detail Component -->
+<div class="employee-detail-container">
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Loading employee data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-state">
+    <mat-icon>error_outline</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-stroked-button (click)="goBack()">Back to Employees</button>
+  </div>
+
+  <!-- Content -->
+  <ng-container *ngIf="employee && !loading">
+    <!-- Header -->
+    <div class="detail-header">
+      <button mat-icon-button (click)="goBack()" aria-label="Go back">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="employee-identity">
+        <div class="avatar-lg">
+          <img *ngIf="employee.profilePhoto" [src]="employee.profilePhoto" [alt]="employee.firstName" />
+          <span *ngIf="!employee.profilePhoto" class="avatar-initials">
+            {{ employee.firstName[0] }}{{ employee.lastName[0] }}
+          </span>
+        </div>
+        <div class="identity-text">
+          <h1>{{ employee.firstName }} {{ employee.lastName }}</h1>
+          <p class="designation">{{ employee.designation }}</p>
+          <span class="dept-badge">{{ employee.department }}</span>
+          <span class="status-badge" [class.active]="employee.status === 'active'" [class.inactive]="employee.status !== 'active'">
+            {{ employee.status | titlecase }}
+          </span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button mat-raised-button color="primary" (click)="editEmployee()">
+          <mat-icon>edit</mat-icon> Edit Employee
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <mat-tab-group [(selectedIndex)]="activeTabIndex" animationDuration="200ms">
+
+      <!-- Overview Tab -->
+      <mat-tab label="Overview">
+        <div class="tab-content overview-grid">
+          <!-- Personal Information -->
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-card-title>Personal Information</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="info-row"><span class="label">Employee ID</span><span class="value">{{ employee.employeeId }}</span></div>
+              <div class="info-row"><span class="label">Email</span><span class="value">{{ employee.email }}</span></div>
+              <div class="info-row"><span class="label">Phone</span><span class="value">{{ employee.phone }}</span></div>
+              <div class="info-row"><span class="label">Date of Birth</span><span class="value">{{ employee.dateOfBirth | date:'mediumDate' }}</span></div>
+              <div class="info-row"><span class="label">Gender</span><span class="value">{{ employee.gender | titlecase }}</span></div>
+              <div class="info-row"><span class="label">Nationality</span><span class="value">{{ employee.nationality }}</span></div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Employment Details -->
+          <mat-card class="info-card">
+            <mat-card-header>
+              <mat-card-title>Employment Details</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="info-row"><span class="label">Join Date</span><span class="value">{{ employee.joiningDate | date:'mediumDate' }}</span></div>
+              <div class="info-row"><span class="label">Department</span><span class="value">{{ employee.department }}</span></div>
+              <div class="info-row"><span class="label">Designation</span><span class="value">{{ employee.designation }}</span></div>
+              <div class="info-row"><span class="label">Employee Type</span><span class="value">{{ employee.employeeType | titlecase }}</span></div>
+              <div class="info-row"><span class="label">Reporting Manager</span><span class="value">{{ employee.reportingManager || '—' }}</span></div>
+              <div class="info-row"><span class="label">Work Location</span><span class="value">{{ employee.workLocation }}</span></div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Leave Balance Summary -->
+          <mat-card class="info-card" *ngIf="leaveBalance">
+            <mat-card-header>
+              <mat-card-title>Leave Balance</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="leave-balance-grid">
+                <div class="leave-item" *ngFor="let leave of leaveBalance.types">
+                  <span class="leave-type">{{ leave.type }}</span>
+                  <div class="leave-bar-wrapper">
+                    <div class="leave-bar" [style.width.%]="(leave.remaining / leave.total) * 100"></div>
+                  </div>
+                  <span class="leave-count">{{ leave.remaining }}/{{ leave.total }}</span>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </mat-tab>
+
+      <!-- Attendance Tab -->
+      <mat-tab label="Attendance">
+        <div class="tab-content" *ngIf="attendanceSummary">
+          <div class="attendance-stats">
+            <div class="stat-card">
+              <span class="stat-value">{{ attendanceSummary.presentDays }}</span>
+              <span class="stat-label">Present Days</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{ attendanceSummary.absentDays }}</span>
+              <span class="stat-label">Absent Days</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value">{{ attendanceSummary.lateDays }}</span>
+              <span class="stat-label">Late Arrivals</span>
+            </div>
+            <div class="stat-card primary">
+              <span class="stat-value">{{ attendanceSummary.attendancePercentage | number:'1.1-1' }}%</span>
+              <span class="stat-label">Attendance Rate</span>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Documents Tab -->
+      <mat-tab label="Documents">
+        <div class="tab-content">
+          <div class="documents-list" *ngIf="employee.documents?.length; else noDocs">
+            <div class="document-row" *ngFor="let doc of employee.documents">
+              <mat-icon>description</mat-icon>
+              <span class="doc-name">{{ doc.name }}</span>
+              <span class="doc-date">{{ doc.uploadedAt | date:'shortDate' }}</span>
+              <a mat-icon-button [href]="doc.url" target="_blank" aria-label="Download document">
+                <mat-icon>download</mat-icon>
+              </a>
+            </div>
+          </div>
+          <ng-template #noDocs>
+            <div class="empty-state">
+              <mat-icon>folder_open</mat-icon>
+              <p>No documents uploaded yet.</p>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </ng-container>
+
+</div>
