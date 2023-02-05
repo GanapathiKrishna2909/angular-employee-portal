@@ -1,0 +1,40 @@
+import {
+  Directive,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Output,
+  OnDestroy,
+  Input,
+} from '@angular/core';
+
+@Directive({
+  selector: '[appClickOutside]',
+  standalone: true,
+})
+export class ClickOutsideDirective implements OnDestroy {
+  @Output() appClickOutside = new EventEmitter<MouseEvent>();
+  @Input() clickOutsideEnabled = true;
+
+  constructor(private elementRef: ElementRef) {}
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.clickOutsideEnabled) return;
+    const target = event.target as Node;
+    const isInsideElement = this.elementRef.nativeElement.contains(target);
+    if (!isInsideElement) {
+      this.appClickOutside.emit(event);
+    }
+  }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapeKey(event: KeyboardEvent): void {
+    if (!this.clickOutsideEnabled) return;
+    this.appClickOutside.emit(event as any);
+  }
+
+  ngOnDestroy(): void {
+    // cleanup handled by Angular
+  }
+}
