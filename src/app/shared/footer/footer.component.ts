@@ -1,0 +1,54 @@
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-footer',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <footer class="app-footer">
+      <span class="footer-text">
+        &copy; {{ currentYear }} Employee Management Portal &mdash; v1.0.0
+      </span>
+      <span class="footer-links">
+        <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+        <span class="divider">|</span>
+        <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>
+        <span class="divider">|</span>
+        <a href="mailto:support@company.com">Support</a>
+      </span>
+    </footer>
+  `,
+  styles: [`
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: #f5f5f5;
+      border-top: 1px solid #e0e0e0;
+      font-size: 0.78rem;
+      color: #757575;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        a {
+          color: #1565c0;
+          text-decoration: none;
+          &:hover { text-decoration: underline; }
+        }
+
+        .divider { color: #bdbdbd; }
+      }
+    }
+  `],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class FooterComponent {
+  currentYear = new Date().getFullYear();
+}
