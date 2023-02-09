@@ -1,0 +1,27 @@
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'appCurrency',
+  standalone: true,
+  pure: true,
+})
+export class AppCurrencyPipe implements PipeTransform {
+  transform(
+    value: number | null | undefined,
+    currency: string = 'USD',
+    locale: string = 'en-US',
+    showSymbol: boolean = true,
+    decimals: number = 2
+  ): string {
+    if (value === null || value === undefined || isNaN(value)) return '—';
+
+    const formatted = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    }).format(value);
+
+    return showSymbol ? formatted : formatted.replace(/[^0-9.,]/g, '').trim();
+  }
+}
