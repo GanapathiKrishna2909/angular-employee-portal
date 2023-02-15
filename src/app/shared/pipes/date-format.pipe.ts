@@ -1,0 +1,51 @@
+import { Pipe, PipeTransform } from '@angular/core';
+import { formatDistanceToNow, format, isValid, parseISO } from 'date-fns';
+
+export type DateFormatType =
+  | 'short'
+  | 'medium'
+  | 'long'
+  | 'relative'
+  | 'time'
+  | 'datetime'
+  | 'iso'
+  | 'display';
+
+@Pipe({
+  name: 'appDateFormat',
+  standalone: true,
+  pure: true,
+})
+export class DateFormatPipe implements PipeTransform {
+  transform(value: string | Date | null | undefined, formatType: DateFormatType = 'medium'): string {
+    if (!value) return '—';
+
+    const date = typeof value === 'string' ? parseISO(value) : value;
+    if (!isValid(date)) return 'Invalid date';
+
+    try {
+      switch (formatType) {
+        case 'short':
+          return format(date, 'MM/dd/yyyy');
+        case 'medium':
+          return format(date, 'MMM d, yyyy');
+        case 'long':
+          return format(date, 'MMMM d, yyyy');
+        case 'relative':
+          return formatDistanceToNow(date, { addSuffix: true });
+        case 'time':
+          return format(date, 'h:mm a');
+        case 'datetime':
+          return format(date, 'MMM d, yyyy h:mm a');
+        case 'iso':
+          return format(date, "yyyy-MM-dd'T'HH:mm:ss");
+        case 'display':
+          return format(date, 'EEE, MMM d, yyyy');
+        default:
+          return format(date, 'MMM d, yyyy');
+      }
+    } catch {
+      return 'Invalid date';
+    }
+  }
+}
