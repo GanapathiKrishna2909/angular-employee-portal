@@ -1,0 +1,13 @@
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:3000/api/v1',
+  wsUrl: 'ws://localhost:3000',
+  appName: 'Employee Management Portal',
+  version: '1.0.0',
+  featureFlags: {
+    enableBulkOperations: true,
+    enableExport: true,
+    enableAdvancedReports: false,
+    enableOrgChart: true,
+  },
+};
