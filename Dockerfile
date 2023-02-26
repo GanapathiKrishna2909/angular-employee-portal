@@ -30,3 +30,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
+
+// Updated: 2023-02-26
