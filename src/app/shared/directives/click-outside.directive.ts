@@ -38,3 +38,5 @@ export class ClickOutsideDirective implements OnDestroy {
     // cleanup handled by Angular
   }
 }
+
+// Updated: 2023-03-24
