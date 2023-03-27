@@ -104,3 +104,5 @@ export interface CreateEmployeeDto {
 }
 
 export type UpdateEmployeeDto = Partial<CreateEmployeeDto>;
+
+// Updated: 2023-03-27
