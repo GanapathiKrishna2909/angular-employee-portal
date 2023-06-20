@@ -25,3 +25,5 @@ export class AppCurrencyPipe implements PipeTransform {
     return showSymbol ? formatted : formatted.replace(/[^0-9.,]/g, '').trim();
   }
 }
+
+// Updated: 2023-06-20
