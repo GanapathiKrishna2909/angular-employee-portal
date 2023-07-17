@@ -134,3 +134,5 @@ The portal integrates with a RESTful backend. Configure `src/environments/enviro
 MIT
 
 // Updated: 2023-05-26
+
+// Updated: 2023-07-17
