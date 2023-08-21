@@ -88,3 +88,5 @@ export class EmployeeDetailComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 }
+
+// Updated: 2023-08-21
