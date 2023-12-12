@@ -110,3 +110,5 @@ export type UpdateEmployeeDto = Partial<CreateEmployeeDto>;
 // Updated: 2023-08-15
 
 // Updated: 2023-12-03
+
+// Updated: 2023-12-12
