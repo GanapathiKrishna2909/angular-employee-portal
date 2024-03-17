@@ -58,3 +58,5 @@ export class ClickOutsideDirective implements OnDestroy {
 // Updated: 2023-12-06
 
 // Updated: 2024-02-29
+
+// Updated: 2024-03-17
