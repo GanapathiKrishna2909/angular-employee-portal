@@ -176,3 +176,5 @@ export class AttendanceComponent implements OnInit, OnDestroy {
 // Updated: 2024-02-16
 
 // Updated: 2024-04-22
+
+// Updated: 2024-06-11
