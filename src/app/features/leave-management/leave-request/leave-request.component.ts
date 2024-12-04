@@ -172,3 +172,5 @@ export class LeaveRequestComponent implements OnInit, OnDestroy {
 // Updated: 2024-06-23
 
 // Updated: 2024-11-15
+
+// Updated: 2024-12-04
