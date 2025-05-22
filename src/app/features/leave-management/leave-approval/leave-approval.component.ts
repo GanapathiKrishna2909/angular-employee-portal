@@ -155,3 +155,5 @@ export class LeaveApprovalComponent implements OnInit, OnDestroy {
 // Updated: 2025-05-02
 
 // Updated: 2025-05-15
+
+// Updated: 2025-05-22
